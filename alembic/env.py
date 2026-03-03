@@ -8,7 +8,7 @@ from alembic import context
 import sys
 import os
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))) #adc o projeto na lista de locais onde eu posso importar coisas
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -24,7 +24,7 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 from models import base
-target_metadata = base.metadata
+target_metadata = base.metadata    #adc os metadados no banco de dados.
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

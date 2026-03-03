@@ -13,16 +13,16 @@ class Usuario(base):
     id = Column('id', Integer, primary_key=True, autoincrement=True)
     nome = Column('nome', String, nullable=False)
     email = Column('email', String, nullable=False)
-    telefone = Column('telefone', Integer)
+    telefone = Column('telefone', String)
     senha = Column('senha', String)
     ativo = Column('ativo', Boolean)
     admin = Column('admin', Boolean, default=False) 
 
-    def __init__(self, nome, email, telefone, senha, ativo, admin):
+    def __init__(self, nome, email, senha, telefone, ativo=True, admin=False):
         self.nome = nome
         self.email = email
-        self.telefone = telefone
         self.senha = senha
+        self.telefone = telefone
         self.ativo = ativo
         self.admin = admin
 
@@ -65,3 +65,5 @@ class itens_pedidos(base):
         self.tamanho = tamanho
         self.preco_unitario = preco_unitario
         self.pedido = pedido
+       
+
