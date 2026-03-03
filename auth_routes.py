@@ -3,10 +3,28 @@ from fastapi import APIRouter, Depends, HTTPException
 from models import Usuario #fazer busca de um  usuario pra verificar pra criar uma conta
 from dependencies import pegar_sessao
 from main import bcrypt_context
-from schema import usuario_schema
+from schema import usuario_schema, login_schema
+
 
 
 auth_router = APIRouter(prefix='/autenticacao', tags=['autenticacao'])
+
+
+#funcao pra criar token
+def criar_token(id_usuario):
+    token = f'dkajskdj2234email{id_usuario}'
+    return token
+
+
+#funcao pra autenticar o usuario 
+def autenticar_usuario(email, senha, sessao_criar):
+    usuario = sessao_criar.query(Usuario).filter(Usuario.email==email).first()
+    if not usuario:
+        return False
+    elif not bcrypt_context.verify(senha, usuario.senha):
+        return False
+    return usuario
+
 
 @auth_router.get('/')
 async def autenticar():
@@ -26,7 +44,26 @@ async def criar_conta(usuarioschema:usuario_schema, sessao_criar = Depends(pegar
         sessao_criar.commit()
         return {'Mensagem': f'Usuario cadastrado {usuarioschema.email}'}
     
+
+#criar rota de login
+
+@auth_router.post('/login')
+async def login(loginschema:login_schema, sessao_criar = Depends(pegar_sessao)):
+    usuario = sessao_criar.query(Usuario).filter(Usuario.email==loginschema.email).first()
+    if not usuario:
+        raise HTTPException(status_code=400, detail= 'Usuario não encontrado ou credencias invalidas')
+    else:
+        acess_token = criar_token(usuario.id)
+        return {'acess token': acess_token}
+
+
+
+
+
     
+    
+
+
 
 
 

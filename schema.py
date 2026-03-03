@@ -1,6 +1,8 @@
 from pydantic import BaseModel
 from typing import Optional
 
+
+#schemas de usuario
 class usuario_schema(BaseModel):
     nome: str
     email: str
@@ -13,3 +15,17 @@ class usuario_schema(BaseModel):
         from_attributes = True   #para interpretar a class acima como um obj e nao um dicionario. pra saber que é o usuario models.
 
 
+
+class pedido_schema(BaseModel):
+    id_usuario: int
+
+    class Config:
+        from_attributes = True
+    
+
+class login_schema(BaseModel):
+    email: str
+    senha: str
+
+    class Config:
+        from_attributes = True
