@@ -6,7 +6,8 @@ import os
 
 load_dotenv()
 SECRETY_KEY = os.getenv('SECRETY_KEY')
-
+ALGORITHM = os.getenv('ALGORITHM')
+ACESS_TOKEN_EXPIRE_MINUTES = int(os.getenv('ACESS_TOKEN_EXPIRE_MINUTES'))
 
 app = FastAPI()
 

@@ -3,7 +3,7 @@ from sqlalchemy.orm import declarative_base
 from sqlalchemy_utils.types import ChoiceType
 
 
-db = create_engine('sqlite:///banco.db') #criando o banco de dados com create_engine e conexao dele
+db = create_engine('mysql+pymysql://root:02041996@localhost/delivery') #criando o banco de dados com create_engine e conexao dele
 base = declarative_base() #criando a base do db
 
 #criar as classes e tabelas do db
@@ -11,10 +11,10 @@ class Usuario(base):
     __tablename__='usuarios'
 
     id = Column('id', Integer, primary_key=True, autoincrement=True)
-    nome = Column('nome', String, nullable=False)
-    email = Column('email', String, nullable=False)
-    telefone = Column('telefone', String)
-    senha = Column('senha', String)
+    nome = Column('nome', String(100), nullable=False)
+    email = Column('email', String(100), nullable=False)
+    telefone = Column('telefone', String(20))
+    senha = Column('senha', String(100))
     ativo = Column('ativo', Boolean)
     admin = Column('admin', Boolean, default=False) 
 
@@ -36,7 +36,7 @@ class Pedido(base):
        # ('Finalizado', 'Finalizado')
     #)
     id = Column('id', Integer, primary_key=True, autoincrement=True)
-    status = Column('status',String)
+    status = Column('status',String(50))
     usuario = Column('usuario', ForeignKey('usuarios.id'))
     preco =  Column('preco', Float)
     #itens = 
@@ -54,8 +54,8 @@ class itens_pedidos(base):
 
     id = Column('id', Integer, primary_key=True, autoincrement=True)
     quantidade = Column('quantidade', Integer)
-    sabor = Column('sabor', String)
-    tamanho = Column('tamanho', String)
+    sabor = Column('sabor', String(100))
+    tamanho = Column('tamanho', String(20))
     preco_unitario = Column('preco_unitario', Float)
     pedido = Column('pedido', ForeignKey('pedidos.id'))
 

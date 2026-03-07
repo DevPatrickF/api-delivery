@@ -2,8 +2,12 @@
 from fastapi import APIRouter, Depends, HTTPException
 from models import Usuario #fazer busca de um  usuario pra verificar pra criar uma conta
 from dependencies import pegar_sessao
-from main import bcrypt_context
+from main import bcrypt_context, ALGORITHM, ACESS_TOKEN_EXPIRE_MINUTES, SECRETY_KEY
 from schema import usuario_schema, login_schema
+from jose import jwt, JWTError
+from datetime import datetime, timedelta, timezone
+
+
 
 
 
@@ -12,8 +16,11 @@ auth_router = APIRouter(prefix='/autenticacao', tags=['autenticacao'])
 
 #funcao pra criar token
 def criar_token(id_usuario):
-    token = f'dkajskdj2234email{id_usuario}'
-    return token
+    data_expiracao = datetime.now(timezone.utc) + timedelta(minutes= ACESS_TOKEN_EXPIRE_MINUTES)
+    dicionario_info = {'user_id': id_usuario, 'exp':data_expiracao}
+    jwt_codificado = jwt.encode(dicionario_info, SECRETY_KEY, ALGORITHM)
+    
+    return jwt_codificado
 
 
 #funcao pra autenticar o usuario 
