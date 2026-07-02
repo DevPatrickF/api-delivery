@@ -1,10 +1,19 @@
 from sqlalchemy import create_engine, Column, String, Integer, Boolean, Float, ForeignKey
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy_utils.types import ChoiceType
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
+SQLALCHEMY_URL = os.getenv('SQLALCHEMY_URL')
+# CONFIGURAÇÃO DO SQLITE SEGURO PARA FASTAPI
+# Se a URL começar com sqlite, adicionamos o argumento necessário
+if SQLALCHEMY_URL and SQLALCHEMY_URL.startswith("sqlite"):
+    db = create_engine(SQLALCHEMY_URL, connect_args={"check_same_thread": False})
+else:
+    db = create_engine(SQLALCHEMY_URL)
 
-db = create_engine('mysql+pymysql://root:02041996@localhost/delivery') #criando o banco de dados com create_engine e conexao dele
-base = declarative_base() #criando a base do db
+base = declarative_base()
 
 #criar as classes e tabelas do db
 class Usuario(base):
@@ -39,17 +48,20 @@ class Pedido(base):
     status = Column('status',String(50))
     usuario = Column('usuario', ForeignKey('usuarios.id'))
     preco =  Column('preco', Float)
-    #itens = 
+    itens = relationship('ItemPedido', cascade='all, delete') #cascade exclui todos os itens relacionado ao pedido selecionado.
     
     def __init__(self, usuario, status='EM PREPARO', preco=0):
         self.usuario = usuario
         self.preco = preco
         self.status = status
 
+    def calcular_preco(self):
+        self.preco = sum(item.preco_unitario * item.quantidade for item in self.itens)
+        
+
 
 #itens do pedidos
-
-class itens_pedidos(base):
+class ItemPedido(base):
     __tablename__= 'itens_do_pedido'
 
     id = Column('id', Integer, primary_key=True, autoincrement=True)
